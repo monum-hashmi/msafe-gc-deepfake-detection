@@ -221,6 +221,10 @@ Open `msafe_gc_clean.ipynb` in Kaggle or Google Colab with GPU enabled and run a
 **Base Paper:** Rössler et al., *FaceForensics++: Learning to Detect Manipulated Facial Images*, ICCV 2019. DOI: [10.1109/ICCV.2019.00009](https://doi.org/10.1109/ICCV.2019.00009)
 
 ---
+## Notebook
+
+Full implementation with complete outputs available on Kaggle:  
+🔗 [MSAFE-GC Kaggle Notebook](https://www.kaggle.com/code/monumhashmi/msafe-gc-deepfake-detection-on-faceforensics)
 
 ## Limitations & Future Work
 
