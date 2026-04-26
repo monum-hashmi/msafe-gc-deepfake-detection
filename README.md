@@ -23,7 +23,27 @@ This repository contains the implementation of **MSAFE-GC**, a deepfake face det
 2. **Explainability** — Existing detectors are black boxes. MSAFE-GC integrates **Grad-CAM visualization** that generates spatial heatmaps showing exactly which facial regions triggered the detection decision.
 
 ---
+## Base Paper & Research Gaps
 
+**Base Paper:**  
+Rössler et al., *FaceForensics++: Learning to Detect Manipulated Facial Images*  
+IEEE/CVF ICCV 2019 — DOI: [10.1109/ICCV.2019.00009](https://doi.org/10.1109/ICCV.2019.00009)
+
+---
+
+### Gap 1 — Compression Robustness (Unsolved by Base Paper)
+
+FaceForensics++ demonstrated that XceptionNet accuracy drops from **99.26% → 81.00%** on low-quality compressed video — an 18.26 percentage point decline. The authors identified this as a critical problem but did not propose a solution. Most follow-up work ignores it and tests only on high-quality data.
+
+**Our fix:** Multi-Scale Adaptive Feature Extraction (MSAFE) processes face regions at three resolutions simultaneously. When compression destroys fine-grained pixel cues, coarser-scale features remain detectable. Result: **96.30% accuracy on the same compressed data** — a +15.30 pp improvement.
+
+---
+
+### Gap 2 — No Explainability (Unsolved by Base Paper)
+
+The XceptionNet detector in FF++ is a black box — it outputs "real" or "fake" with no indication of which facial regions triggered the decision. This makes it unusable in forensic or legal contexts where decisions must be justified.
+
+**Our fix:** Grad-CAM visualization layer generates spatial heatmaps over the face for every prediction, showing exactly which regions the model focused on. Fake faces produce concentrated activations over manipulation artifacts. Real faces produce diffuse, low-intensity activations.
 ## Key Results
 
 ### Detection Accuracy (FaceForensics++ LQ Compressed Data)
